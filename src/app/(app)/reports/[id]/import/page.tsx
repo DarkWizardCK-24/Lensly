@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { clsx } from "clsx";
-import { LiveImport } from "@/components/live-import";
+import { LiveImport } from "@/components/reports/live-import";
 import { Chip, money, useToast } from "@/components/ui";
 import { catOf } from "@/lib/categories";
 import { useReports } from "@/lib/reports";

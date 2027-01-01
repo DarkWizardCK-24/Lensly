@@ -1,4 +1,4 @@
-import { AuthBrandPanel } from "@/components/auth-form";
+import { AuthBrandPanel } from "@/components/auth/auth-brand-panel";
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (

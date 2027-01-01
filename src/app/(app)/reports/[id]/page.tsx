@@ -4,10 +4,12 @@ import { ArrowLeft, FileClock, FlaskConical, GitCompareArrows, ScanLine, Send } 
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useMemo, useState } from "react";
-import { OverviewPanel, ReconPanel, RecsPanel, type RecState } from "@/components/report-panels";
-import { ReviewWorkspace } from "@/components/review-workspace";
+import { OverviewPanel } from "@/components/reports/panels/overview-panel";
+import { ReconPanel } from "@/components/reports/panels/recon-panel";
+import { RecsPanel, type RecState } from "@/components/reports/panels/recs-panel";
+import { ReviewWorkspace } from "@/components/reports/review/review-workspace";
 import { Chip, Tabs } from "@/components/ui";
-import { ReportActions } from "@/components/report-actions";
+import { ReportActions } from "@/components/reports/report-actions";
 import { useLiveReport } from "@/lib/report-data";
 import { useScoped } from "@/lib/scoped";
 import { daysBetween, effective, reconcile, recommendations, sampleStatement, summarize, type Edits } from "@/lib/statement";
@@ -25,7 +27,7 @@ export default function ReportPage() {
   const st = live ? server.statement : report ? sampleStatement(report.id) : null;
   const [tab, setTab] = useState<Tab>("overview");
   const [localEdits, setLocalEdits] = useScoped<Edits>(`review_${id}`, {});
-  const [localRecState, setLocalRecState] = useScoped<Record<string, import("@/components/report-panels").RecState>>(`recs_${id}`, {});
+  const [localRecState, setLocalRecState] = useScoped<Record<string, RecState>>(`recs_${id}`, {});
   const edits = live ? server.edits : localEdits;
   const setEdits = live ? server.setEdits : setLocalEdits;
   const recState = live ? server.recState : localRecState;

@@ -2,8 +2,7 @@
 
 import { Download, Eraser, ShieldCheck, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
-import { Modal } from "@/components/modal";
-import { useToast } from "@/components/ui";
+import { Modal, useToast } from "@/components/ui";
 import { ApiError, apiFetch, downloadFile } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useReports } from "@/lib/reports";

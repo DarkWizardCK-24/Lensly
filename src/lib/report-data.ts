@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ApiError, apiFetch } from "./api";
 import { useAuth } from "./auth";
-import type { RecState } from "@/components/report-panels";
+import type { RecState } from "@/components/reports/panels/recs-panel";
 import type { Edit, Edits, Rec, Statement } from "./statement";
 
 /**

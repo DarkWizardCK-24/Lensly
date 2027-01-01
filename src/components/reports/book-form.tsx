@@ -3,7 +3,7 @@
 import { Briefcase, Folder, House, Landmark, Users, Wallet } from "lucide-react";
 import { useState } from "react";
 import { clsx } from "clsx";
-import { Modal } from "./modal";
+import { Modal } from "@/components/ui";
 import { BOOK_COLORS, BOOK_ICONS, useReports, type ReportBook } from "@/lib/reports";
 
 export const ICONS = { folder: Folder, wallet: Wallet, briefcase: Briefcase, users: Users, house: House, landmark: Landmark } as const;

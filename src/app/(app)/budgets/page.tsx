@@ -3,9 +3,7 @@
 import { AlertTriangle, CheckCircle2, FlaskConical, PiggyBank, Plus, Target, Trash2, TrendingUp } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { clsx } from "clsx";
-import { Modal } from "@/components/modal";
-import { Bar, Chip, Kpi, money, useToast } from "@/components/ui";
-import { Reveal } from "@/components/reveal";
+import { Bar, Chip, Kpi, Modal, money, Reveal, useToast } from "@/components/ui";
 import { ApiError, apiFetch } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useLiveReport } from "@/lib/report-data";
@@ -13,7 +11,7 @@ import { EXPENSE_CATS, catOf } from "@/lib/categories";
 import { useReports } from "@/lib/reports";
 import { readScoped, useScoped } from "@/lib/scoped";
 import { daysBetween, effective, pickDefault, recommendations, sampleStatement, summarize, type Edits } from "@/lib/statement";
-import type { RecState } from "@/components/report-panels";
+import type { RecState } from "@/components/reports/panels/recs-panel";
 
 type Budget = { id: string; cat: string; limit: number };
 type Goal = { id: string; name: string; target: number; saved: number };

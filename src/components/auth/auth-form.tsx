@@ -1,61 +1,17 @@
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import { AlertTriangle, ArrowLeft, CheckCircle2, CircleAlert, Eye, EyeOff, FlaskConical, Loader2, Lock, Mail, ShieldCheck, User } from "lucide-react";
-import Image from "next/image";
-import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
-import { z } from "zod";
+import { useRouter } from "next/navigation";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { clsx } from "clsx";
+import { ArrowLeft, Eye, EyeOff, FlaskConical, Loader2, Lock, Mail, ShieldCheck, User } from "lucide-react";
+import { useForm } from "react-hook-form";
 import { useAuth } from "@/lib/auth";
 import { passwordStrength } from "@/lib/supabase-auth";
+import { Banner, Field, input } from "@/components/auth/form-parts";
+import { schemas, STRENGTH, type Values } from "@/components/auth/schemas";
 
 type Mode = "login" | "register" | "forgot";
-
-const email = z.string().trim().min(1, "Enter your email").email("Enter a valid email address");
-const schemas = {
-  login: z.object({ email, password: z.string().min(1, "Enter your password") }),
-  register: z
-    .object({ name: z.string().trim().min(2, "Enter your name").max(80), email, password: z.string().min(8, "Use at least 8 characters"), confirm: z.string() })
-    .refine((v) => v.password === v.confirm, { path: ["confirm"], message: "Passwords don't match" }),
-  forgot: z.object({ email }),
-};
-type Values = { name?: string; email: string; password?: string; confirm?: string };
-
-const STRENGTH = [
-  { label: "Enter a password", color: "bg-warning" },
-  { label: "Too weak", color: "bg-expense" },
-  { label: "Fair", color: "bg-warning" },
-  { label: "Good", color: "bg-lime-500" },
-  { label: "Strong", color: "bg-income" },
-];
-
-function Banner({ tone, children }: { tone: "error" | "info" | "warn"; children: React.ReactNode }) {
-  const Icon = tone === "error" ? CircleAlert : tone === "info" ? CheckCircle2 : AlertTriangle;
-  const c = tone === "error" ? "border-expense/30 bg-expense/10 text-expense" : tone === "info" ? "border-income/30 bg-income/10 text-income" : "border-warning/40 bg-warning/10 text-foreground";
-  return (
-    <div role={tone === "error" ? "alert" : "status"} className={clsx("mb-4 flex items-start gap-3 rounded-2xl border p-3 text-sm", c)}>
-      <Icon size={18} className="mt-0.5 shrink-0" aria-hidden />
-      <p className="leading-relaxed text-foreground">{children}</p>
-    </div>
-  );
-}
-
-function Field({ label, error, icon: Icon, children }: { label: string; error?: string; icon: typeof Mail; children: React.ReactNode }) {
-  return (
-    <label className="block">
-      <span className="mb-1.5 block text-sm font-semibold">{label}</span>
-      <span className={clsx("flex items-center gap-2 rounded-2xl border bg-surface px-3.5 transition focus-within:ring-2 focus-within:ring-brand/40", error ? "border-expense" : "border-border focus-within:border-brand")}>
-        <Icon size={18} className="text-muted" aria-hidden />
-        {children}
-      </span>
-      {error && <span className="mt-1 block text-xs font-medium text-expense">{error}</span>}
-    </label>
-  );
-}
-
-const input = "h-12 w-full bg-transparent text-sm outline-none placeholder:text-muted/70";
 
 export function AuthForm({ initialMode = "login" }: { initialMode?: Mode }) {
   const auth = useAuth();
@@ -167,32 +123,6 @@ export function AuthForm({ initialMode = "login" }: { initialMode?: Mode }) {
           <p className="mt-2 text-center text-xs text-muted">Sample mode stays in this browser and isn&apos;t linked to an account.</p>
         </>
       )}
-    </div>
-  );
-}
-
-export function AuthBrandPanel() {
-  const points = [
-    { t: "Protected PDFs", d: "Unlock password-protected statements. Passwords are never stored." },
-    { t: "Report Books", d: "Group statements and reports into books you can find again." },
-    { t: "One account, two apps", d: "The same sign-in and profile power CashBook." },
-  ];
-  return (
-    <div className="grad-brand relative hidden overflow-hidden p-12 text-white lg:flex lg:flex-col lg:justify-center">
-      <div aria-hidden className="absolute -right-24 -top-24 size-96 rounded-full bg-white/10" />
-      <div aria-hidden className="absolute -bottom-32 -left-20 size-80 rounded-full bg-[#ffb703]/25 blur-2xl" />
-      <div className="relative max-w-md">
-        <Image src="/brand/logo.svg" alt="" width={64} height={64} priority />
-        <h2 className="mt-7 text-4xl font-extrabold leading-tight tracking-tight">Know where your <span className="text-[#ffd166]">money</span> goes.</h2>
-        <ul className="mt-9 space-y-5">
-          {points.map((p) => (
-            <li key={p.t} className="flex gap-3.5">
-              <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-white/20"><ShieldCheck size={18} aria-hidden /></span>
-              <div><p className="font-bold">{p.t}</p><p className="text-sm text-white/80">{p.d}</p></div>
-            </li>
-          ))}
-        </ul>
-      </div>
     </div>
   );
 }

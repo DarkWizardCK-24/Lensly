@@ -1,5 +1,5 @@
-import { AppShell } from "@/components/app-shell";
-import { AuthGuard } from "@/components/auth-guard";
+import { AppShell } from "@/components/layout/app-shell";
+import { AuthGuard } from "@/components/auth/auth-guard";
 import { ToastProvider } from "@/components/ui";
 import { ReportsProvider } from "@/lib/reports";
 

@@ -8,7 +8,7 @@ import { useAuth } from "@/lib/auth";
 import { useReports } from "@/lib/reports";
 import { readScoped } from "@/lib/scoped";
 import { effective, reconcile, recommendations, sampleStatement, type Edits } from "@/lib/statement";
-import { Chip, money } from "./ui";
+import { Chip, money } from "@/components/ui";
 
 const TONE = { reconciled: "ok", warnings: "warn", not_reconciled: "bad", unknown: "muted" } as const;
 const LABEL = { reconciled: "Reconciled", warnings: "With warnings", not_reconciled: "Not reconciled", unknown: "Can't reconcile" } as const;

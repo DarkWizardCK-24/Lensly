@@ -14,10 +14,10 @@ import {
   Upload,
   Wand2,
 } from "lucide-react";
-import { Reveal } from "@/components/reveal";
-import { DashboardReports } from "@/components/dashboard-reports";
-import { SampleReport } from "@/components/sample-report";
-import { SystemStatus } from "@/components/system-status";
+import { Reveal } from "@/components/ui";
+import { DashboardReports } from "@/components/home/dashboard-reports";
+import { SampleReport } from "@/components/home/sample-report";
+import { SystemStatus } from "@/components/settings/system-status";
 
 const FEATURES = [
   { icon: FileLock2, title: "Protected PDFs", text: "Unlock password-protected statements. Passwords are never stored or logged.", tone: "grad-ember", glow: "rgb(232 56 79 / .5)" },

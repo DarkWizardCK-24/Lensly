@@ -2,9 +2,8 @@
 
 import { FlaskConical, Lightbulb } from "lucide-react";
 import { useMemo, useState } from "react";
-import { RecsPanel, type RecState } from "@/components/report-panels";
-import { Chip } from "@/components/ui";
-import { Reveal } from "@/components/reveal";
+import { RecsPanel, type RecState } from "@/components/reports/panels/recs-panel";
+import { Chip, Reveal } from "@/components/ui";
 import { useReports } from "@/lib/reports";
 import { useLiveReport } from "@/lib/report-data";
 import { useScoped } from "@/lib/scoped";

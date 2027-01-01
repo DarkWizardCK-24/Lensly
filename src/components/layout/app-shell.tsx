@@ -14,10 +14,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { clsx } from "clsx";
-import { Avatar } from "./avatar";
+import { Avatar } from "@/components/ui";
 import { useAuth } from "@/lib/auth";
 import { useRef } from "react";
-import { CommandPalette } from "./command-palette";
+import { CommandPalette } from "@/components/layout/command-palette";
 
 type Item = { href: string; label: string; icon: LucideIcon };
 

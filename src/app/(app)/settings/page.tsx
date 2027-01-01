@@ -2,11 +2,9 @@
 
 import { BadgeCheck, CloudOff, FlaskConical, Globe, IndianRupee, LogOut, Pencil, RefreshCw, User } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
-import { Avatar } from "@/components/avatar";
-import { DataControls } from "@/components/data-controls";
-import { Modal } from "@/components/modal";
-import { Reveal } from "@/components/reveal";
-import { SystemStatus } from "@/components/system-status";
+import { Avatar, Modal, Reveal } from "@/components/ui";
+import { DataControls } from "@/components/settings/data-controls";
+import { SystemStatus } from "@/components/settings/system-status";
 import { useAuth } from "@/lib/auth";
 import { fetchProfile, type Profile } from "@/lib/supabase-auth";
 

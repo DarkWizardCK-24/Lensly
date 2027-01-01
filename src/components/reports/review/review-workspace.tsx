@@ -1,56 +1,18 @@
 "use client";
 
-import { AlertTriangle, CheckCheck, Copy, Download, Pencil, ScanText, Search, Undo2, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import { clsx } from "clsx";
-import { CATEGORIES, EXPENSE_CATS, INCOME_CATS, catOf } from "@/lib/categories";
+import { AlertTriangle, CheckCheck, Download, Search, Undo2, X } from "lucide-react";
+import { CATEGORIES, catOf } from "@/lib/categories";
 import { downloadCsv, minorToDecimal } from "@/lib/csv";
-import { effective, type EffTxn, type Edits, type Statement } from "@/lib/statement";
-import { Bar, Chip, money, useToast } from "./ui";
+import { effective, type Edits, type EffTxn, type Statement } from "@/lib/statement";
+import { CategorySelect, EditableMerchant } from "@/components/reports/review/editors";
+import { Flags, needsAttention } from "@/components/reports/review/flags";
+import { Bar, money, useToast } from "@/components/ui";
 
 const PAGE = 25;
+
 const fmtDate = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-IN", { day: "2-digit", month: "short", timeZone: "UTC" });
-
-const isLow = (t: EffTxn) => t.confidence < 0.8;
-const needsAttention = (t: EffTxn) => !!t.dupOf || isLow(t);
-
-function Flags({ t }: { t: EffTxn }) {
-  return (
-    <span className="flex flex-wrap gap-1">
-      {t.dupOf && <Chip tone="bad" title="Same date, amount and merchant as an earlier debit"><Copy size={11} /> Possible duplicate</Chip>}
-      {isLow(t) && <Chip tone={t.confidence < 0.6 ? "bad" : "warn"} title="Extracted with OCR — please check the values"><ScanText size={11} /> {Math.round(t.confidence * 100)}% sure</Chip>}
-      {t.edited && <Chip tone="brand"><Pencil size={11} /> Corrected</Chip>}
-      {t.reviewed && <Chip tone="ok"><CheckCheck size={11} /> Reviewed</Chip>}
-    </span>
-  );
-}
-
-function EditableMerchant({ t, onSave }: { t: EffTxn; onSave: (v: string) => void }) {
-  const [editing, setEditing] = useState(false);
-  const [v, setV] = useState(t.merchantN);
-  if (!editing) {
-    return (
-      <button onClick={() => { setV(t.merchantN); setEditing(true); }} className="group inline-flex items-center gap-1.5 text-left font-bold hover:text-brand" aria-label={`Edit merchant ${t.merchantN}`}>
-        {t.merchantN}<Pencil size={12} className="opacity-0 transition group-hover:opacity-70" />
-      </button>
-    );
-  }
-  const done = () => { setEditing(false); if (v.trim() && v.trim() !== t.merchantN) onSave(v.trim()); };
-  return <input autoFocus value={v} maxLength={60} onChange={(e) => setV(e.target.value)} onBlur={done} onKeyDown={(e) => { if (e.key === "Enter") done(); if (e.key === "Escape") setEditing(false); }} aria-label="Merchant" className="h-8 w-40 rounded-lg border border-brand bg-surface px-2 text-sm outline-none" />;
-}
-
-function CategorySelect({ t, onChange }: { t: EffTxn; onChange: (c: string) => void }) {
-  const list = t.credit ? INCOME_CATS : EXPENSE_CATS;
-  const suggested = t.category === t.suggested && !t.edited;
-  return (
-    <span className="inline-flex items-center gap-2">
-      <span className="size-2.5 shrink-0 rounded-full" style={{ background: catOf(t.category).color }} />
-      <select value={t.category} onChange={(e) => onChange(e.target.value)} aria-label={`Category for ${t.merchantN}`} className={clsx("h-8 rounded-lg border border-border bg-surface px-1.5 text-xs font-semibold", suggested && "italic")} title={suggested ? "System-suggested category" : "Your category"}>
-        {list.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-      </select>
-    </span>
-  );
-}
 
 export function ReviewWorkspace({ reportName, statement, edits, setEdits }: { reportName: string; statement: Statement; edits: Edits; setEdits: (u: Edits | ((p: Edits) => Edits)) => void }) {
   const say = useToast();

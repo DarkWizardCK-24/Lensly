@@ -4,7 +4,7 @@ import { BarChart3, FileUp, GitCompareArrows, Keyboard, Lightbulb, PiggyBank, Se
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { clsx } from "clsx";
-import { Modal } from "./modal";
+import { Modal } from "@/components/ui";
 import { useReports } from "@/lib/reports";
 
 type Cmd = { id: string; label: string; hint?: string; keys?: string; icon: LucideIcon; href: string };
